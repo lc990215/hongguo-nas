@@ -1,0 +1,23 @@
+services:
+  gateway:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    environment:
+      BACKEND_ORIGIN: ${BACKEND_ORIGIN:?Set the internal HTTP backend origin}
+      NGINX_ENVSUBST_FILTER: '^BACKEND_ORIGIN$'
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-9588}:80"
+    volumes:
+      - type: bind
+        source: ${WEB_ROOT:?Set the directory containing index.html}
+        target: /usr/share/nginx/html
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./gateway.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks: [backend]
+
+networks:
+  backend:
+    external: true
+    name: ${BACKEND_NETWORK:?Set an existing Docker network}

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+deploy/web-content/
+*.apk
+*.tar
+*.sqlite*
+*.db
+*.pem
+*.p12
+*.jks
+*.keystore
